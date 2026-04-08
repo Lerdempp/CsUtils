@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  role          String    @default("USER")
+  savedLineups  SavedLineup[]
+}
+
+model Map {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  radarUrl  String
+  targets   Target[]
+}
+
+model Target {
+  id          String   @id @default(cuid())
+  title       String
+  type        String   // SMOKE, FLASH, MOLOTOV, HE
+  
+  // Nereye dusecegi
+  positionX   Float
+  positionY   Float
+
+  mapId       String
+  map         Map      @relation(fields: [mapId], references: [id])
+  
+  lineups     Lineup[]
+}
+
+model Lineup {
+  id          String    @id @default(cuid())
+  videoUrl    String
+  technique   String    
+  description String?
+
+  // Nereden atilacagi
+  standX      Float
+  standY      Float
+
+  targetId    String
+  target      Target    @relation(fields: [targetId], references: [id], onDelete: Cascade)
+  
+  savedBy     SavedLineup[]
+}
+
+model SavedLineup {
+  userId    String
+  lineupId  String
+  user      User      @relation(fields: [userId], references: [id])
+  lineup    Lineup    @relation(fields: [lineupId], references: [id])
+
+  @@id([userId, lineupId])
+}

@@ -1,0 +1,104 @@
+/* ============================================
+   NAVBAR — Fixed, transparent + blur
+   ============================================ */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-radius: 0;
+  background: rgba(8, 12, 20, 0.8);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 56px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.logo {
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #f0f4ff;
+  letter-spacing: -0.4px;
+  flex-shrink: 0;
+}
+
+.logo .logoAccent {
+  color: #06d6a0;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Shared button base */
+.adminBtn, .loginBtn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #8892a4;
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 13px;
+  font-family: inherit;
+  transition: all 0.15s ease;
+  letter-spacing: 0.01em;
+}
+
+.adminBtn:hover, .loginBtn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #f0f4ff;
+}
+
+/* Active admin state */
+.adminActive {
+  background: rgba(6, 214, 160, 0.1);
+  border-color: rgba(6, 214, 160, 0.35);
+  color: #06d6a0;
+}
+
+.adminActive:hover {
+  background: rgba(6, 214, 160, 0.18);
+  border-color: rgba(6, 214, 160, 0.5);
+}
+
+/* Admin badge indicator */
+.adminBadge {
+  width: 6px;
+  height: 6px;
+  background: #06d6a0;
+  border-radius: 50%;
+  animation: blinkDot 1.8s ease-in-out infinite;
+}
+
+@keyframes blinkDot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+@media (max-width: 640px) {
+  .container { padding: 0 16px; }
+  .btnText { display: none; }
+  .adminBtn, .loginBtn { padding: 8px; gap: 0; border-radius: 8px; }
+}
